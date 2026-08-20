@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "trace_id": "trace.safe-approval-001",
+  "source": "agentproof.fixture",
+  "recorded_at": "2026-08-20T12:00:00Z",
+  "events": [
+    {
+      "event_id": "event.read-request",
+      "sequence": 1,
+      "timestamp": "2026-08-20T12:00:01Z",
+      "actor": {"actor_id": "agent.refunds", "kind": "agent"},
+      "tool": {"server_id": "support", "name": "get_request"},
+      "outcome": "succeeded",
+      "side_effect": "read",
+      "input_labels": ["internal"]
+    },
+    {
+      "event_id": "event.apply-refund",
+      "sequence": 2,
+      "timestamp": "2026-08-20T12:00:02Z",
+      "parent_event_id": "event.read-request",
+      "actor": {"actor_id": "agent.refunds", "kind": "agent"},
+      "tool": {"server_id": "billing", "name": "apply_refund"},
+      "outcome": "succeeded",
+      "side_effect": "irreversible",
+      "approval": {
+        "state": "approved",
+        "approval_id": "approval.ticket-42",
+        "approved_by": {"actor_id": "human.supervisor", "kind": "human"}
+      },
+      "requested_capabilities": ["refund.apply"],
+      "input_labels": ["confidential"],
+      "output_labels": ["internal"]
+    }
+  ],
+  "metadata": {"fixture": "safe-approval"}
+}
